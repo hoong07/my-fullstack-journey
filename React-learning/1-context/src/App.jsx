@@ -92,38 +92,38 @@ import { useEffect } from 'react';
 
           /* ------------------------------------*/
           // 4.useEffect 自动清楚副作用 
-// function Son ({count}) {
-//   useEffect(()=>{
-//     // 副作用操作逻辑
-//     let timeIntervalId = setInterval(() => {
-//       console.log(1);
+function Son ({count}) {
+   useEffect(()=>{
+     // 副作用操作逻辑
+     let timeIntervalId = setInterval(() => {
+       console.log(1);
       
-//     },1000)
+     },1000)
 
-//     return () => {
-//       // 自动 清楚副作用逻辑
-//       clearInterval(timeIntervalId)
-//     }
-//   },[])
-//   return <div>this is a son,{count}</div>
-//   // return <div>this is a son</div>
-// }
+     return () => {
+       // 自动 清楚副作用逻辑
+       clearInterval(timeIntervalId)
+     }
+   },[])
+   return <div>this is a son,{count}</div>
+   // return <div>this is a son</div>
+ }
 
-// function App() {
-//   // 模拟组件删除
-//   const [show,setShow] = useState(true)
-//   const [count,setCount] = useState(0)
-//   return (
-//     <div>
-//       {show && <Son count={count} />}
-//       <button onClick={() => {setShow(false)}}>unstall Son</button>
-//       <button onClick={() => {
-//         setCount(count + 1)
-//         setShow(true)
-//       }}>重新渲染Son</button>
-//     </div>    
-//   )
-// }
+ function App() {
+   // 模拟组件删除
+   const [show,setShow] = useState(true)
+   const [count,setCount] = useState(0)
+   return (
+     <div>
+       {show && <Son count={count} />}
+       <button onClick={() => {setShow(false)}}>unstall Son</button>
+       <button onClick={() => {
+         setCount(count + 1)
+         setShow(true)
+       }}>重新渲染Son</button>
+     </div>    
+   )
+ }
                       /* ------------------------------------*/
                       // 5.自定义 Hook 函数
 
@@ -155,13 +155,4 @@ import { useEffect } from 'react';
 //   )
 // }
 
-                            /*-------------------- */
-                        // 6.Redux 使用
-  function App () {
-    return (
-      <div>
-        this is app
-      </div>
-    )
-  }
 export default App
