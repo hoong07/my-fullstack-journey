@@ -55,9 +55,10 @@ graph TD
 - [x] 深入js，js进阶语法，ajax交互
 - [x] 完成第一个tip：做出自己的响应式个人博客,上传githubpage
 - [x] 前端工程化
+- [x] TypeScript入门
+- [x] TailwindCss入门
 - [ ] react框架
 - [ ] 补v8引擎，浏览器渲染机制
-- [ ] typeScript
 - [ ] 写第一版前端简历
 - [ ] 后端：node,express
 - [ ] ai 基础学习：prompt，rag，从零写GPT

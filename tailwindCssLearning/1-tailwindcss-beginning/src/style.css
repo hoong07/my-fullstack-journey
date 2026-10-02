@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+@theme {
+  /* 自定义颜色 */
+  --color-dark-blue: oklch(21.613% 0.09471 275.052);
+
+  /* 自定义字体族 */
+  --font-arial: Arial , sans-serif;
+
+}
+
+/* 自定义工具 */
+@utility grid-cols-autofit {
+  grid-template-columns: repeat(auto-fit,minmax(13.75rem,1fr));
+}
+
+@layer base {
+  h1,h2,h3 {
+    font-weight: 700;
+  }
+}
+
+/* 自定义组件 */
+/* apply指令 使用tailwind的样式类 */
+@layer components {
+  .button {
+    @apply inline-block bg-fuchsia-700 py-3 px-7 rounded-full hover:bg-fuchsia-500 transition-colors
+
+  }
+}
