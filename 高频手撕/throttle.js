@@ -7,18 +7,13 @@
 
   function throttle(fn, interval) {
     // 你的实现
-    let timer = null
+    let lastTime = 0
     return function(...args) {
-      if (timer) {
-        return
-      }
-      else {
-        timer = setTimeout(() => {
-          fn.apply(this,args)
-          clearTimeout(timer)
-          timer = null
-        },interval)
-      }
+     const now = Date.now()
+     if(now - lastTime >= interval) {
+      lastTime = now
+      fn.apply(this,args)
+     }
     }         
   }
 
