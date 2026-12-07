@@ -36,3 +36,13 @@
   // leehoong 触发滚动，第 7 次调用 
 
   // 在服务端组件进行一次预获取可以降低客户端的设备压力 因为直接useQuery从客户端直接发送请求 而预获取之后客户端只需要进行hash比对预获取的结果 不同才需要去进行客户端的query 可以加快首屏数据加载速度 进行性能优化
+
+  const MyThrottle = (fn, interval) => {
+    let lastTime = 0;
+    return function (...args) {
+      if(Data.now() - lastTime >= interval) {
+        lastTime = Data.now();
+        fn.apply(this, args);
+      }
+    }
+  }

@@ -34,3 +34,26 @@ const user = {
 user.sayHi("第一次");
 user.sayHi("你好");
 // 期望：300ms 后只打印一次 -> leehoong 说: 你好
+
+const myDebounce = (fn, delay) => {
+  let timer = null;
+  return function (...args) {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  }
+}
+
+
+
+const endVersionDebounce = (fn , delay) => {
+  let timer = null 
+  const debounce = function(...args) {
+    timer && clearTimeout(timer)
+    timer = setTimeout(() => {fn.apply(this, args)},delay)
+  }
+  debounce.cancel = () => {
+    clearTimeout(timer)
+    timer = null
+  }
+  return debounce
+}
