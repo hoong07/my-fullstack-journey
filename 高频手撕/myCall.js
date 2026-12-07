@@ -8,10 +8,30 @@
 
 Function.prototype.myCall = function (context, ...args) {
   // 你的实现
+  if(context === null || context === undefined) {
+    context = globalThis;
+  } else {
+    context = Object(context);
+  }
+  const fnSymbol = Symbol();
+  context[fnSymbol] = this;
+  const result = context[fnSymbol](...args);
+  delete context[fnSymbol];
+  return result;
 };
 
 Function.prototype.myApply = function (context, args = []) {
   // 你的实现
+  if(context === null) {
+    context = typeof globalThis !== 'undefined' ? globalThis : window;
+  }
+  else {
+    context = Object(context); 
+  }
+  const key = Symbol('fn');
+  context[key] = this;
+  const result = context[key](...args);
+  return result;
 };
 
 function intro(role, city) {
