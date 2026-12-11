@@ -22,7 +22,7 @@ Function.prototype.myCall = function (context, ...args) {
 
 Function.prototype.myApply = function (context, args = []) {
   // 你的实现
-  if(context === null) {
+  if(context == null) { //同时可以拦 null 和 undefined
     context = typeof globalThis !== 'undefined' ? globalThis : window;
   }
   else {
@@ -31,6 +31,7 @@ Function.prototype.myApply = function (context, args = []) {
   const key = Symbol('fn');
   context[key] = this;
   const result = context[key](...args);
+  delete context[key];
   return result;
 };
 
@@ -56,3 +57,5 @@ console.log('测试 3:', intro.myCall(null, '游客', '云端'));
 // 测试 4：myApply 数组传参
 console.log('测试 4:', intro.myApply(user, ['全栈实习', '广州']));
 // 期望: leehoong - 全栈实习 @ 广州
+
+// 首先这里出现两类状态机，一类是前端会议房间状态机我分为等待状态 会议进行状态 以及结束三种状态，另一种会议状态机分为四种状态，processing ， prepared ， active ， completed ，然后 在创建会议之后 会议自己进入prepared状态， ， 当我们点击这个会议 前端会议房间进入等待状态 ， 当我们点击开始的时候 会议进入active状态 而会议房间进入进行状态，当我们结束会议之后 会议房间进入结束状态 但是会议处于processing状态 因为会议还需要处理总结和渲染部分 ，最后 当webhook 声网第三方服务发送处理完的消息回来 ， 进行signature验证后，成功写入数据库后 ， 会议进入completed状态 开始总结 以及摘要的页面渲染
