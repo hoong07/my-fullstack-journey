@@ -6,6 +6,11 @@
 
 function myNew(Constructor, ...args) {
   // 你的实现
+  const obj = Object.create(Constructor.prototype)
+  
+  const res = Constructor.call(obj , ...args)
+  const isObject = res !== null && (typeof res === 'object' || typeof res === 'function')
+  return isObject ? res : obj
 }
 
 // 测试 1：正常挂载属性 + 继承原型方法
@@ -57,3 +62,31 @@ console.log('测试 4:', p4.name);
 // 今天表达 2 条硬指标（巩固昨天的好手感！）：
 // 开口先报数（例如：“我分三部分说：第一自动扫描装配……第二菜单同源……第三前后端安全边界……”），注意别漏答后半问；
 // 结尾精准抛球：保持昨天的抛球动作，并严格执行新心法——只抛你自己真正吃透的球（比如 Dashboard 主题持久化、MeetAI 两层鉴权、服务端流式预取等）！
+
+function myPromiseAll(promises) {
+  return new Promise((resolve , reject) => {
+    const res = []
+    let count = 0
+    if(promises.length === 0) return resolve(res)
+    promises.forEach((promise , index) => {
+      Promise.resolve(promise)
+        .then(data => {
+          res[index] = data
+          count ++
+          if(count >= promises.length) return resolve(res)
+        })
+        .catch(error => {
+          reject(error)
+        })
+    })
+  })
+}
+/* 
+因为数组length依靠的是最后一个下标+1的长度，所以如果后面有一个任务率先完成，可能就直接返回了
+因为算法函数存进去的是地址，如果刷新，页面重新加载，创建的相对应的函数也是新地址，所以直接丢失了原函数
+
+首先我的路由和文件名是一一对应的，所以vite原生的import.meta.global的时候读取对应的文件的时候，组件可以和路由router.tsx里面的路由配置一一对应。
+然后根据我们的路由名字，可以在对应的面包屑也就是index页面传入我们的路由数据，所以可以按需求生成侧边栏，然后根据我们所处的路由，可以读取对应的路径来渲染我们的面包屑内容
+最后关于这个前端路由守卫光前端肯定是不能的，因为前端只能阻止恶意访问被我们守护住的页面，但是用户依然可以恶意发出一些请求，为了防止xss前端会尽可能通过httponly防止窃取，但是后端也需要堆接口作出一些限制，所以生产环境我认为最安全的情况要么就是通过nextjs让前端路由可以直接通过服务端渲染在服务端进行路由守卫，这样就可以在前端工程师的职能下可以去访问对应的数据库划分权限边界，要么前端和后端协调，确认请求的方案和规划，前端也可以尽可能减少请求次数，这样一方面可以提高前端性能，还可以防止请求接口被滥用
+需要我具体聊一聊前端性能优化吗？（感觉很不自然啊，虽然我昨天刚复习了前端性能优化）
+*/
